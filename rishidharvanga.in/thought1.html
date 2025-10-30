@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Thoughts - Photography Blog | Visual Storytelling & Creative Reflections</title>
+  <meta name="description" content="Explore inspiring photography thoughts, creative storytelling, visual reflections, photojournalism, portrait photography, and emotional imagery captured one frame at a time." />
+  <meta name="keywords" content="photography blog, creative photography, visual storytelling, photojournalism, portrait photography, nature photography, urban photography, emotional imagery, photo reflections, photography tips, photography inspiration" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #1c1c1c;
+      --accent: #e91e63;
+      --bg: #fff;
+      --muted: #555;
+      --card-bg: #f7f7f7;
+      --tag-bg: #ffebee;
+      --font: 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: #fdfdfd;
+      color: var(--primary);
+      scroll-behavior: smooth;
+    }
+
+    /* === HERO SECTION === */
+    .hero {
+      position: relative;
+      height: 70vh;
+      overflow: hidden;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-img {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.5);
+      transition: transform 10s ease-in-out;
+      animation: slowZoom 20s infinite alternate;
+    }
+
+    @keyframes slowZoom {
+      0% {
+        transform: scale(1);
+      }
+      100% {
+        transform: scale(1.1);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 20px;
+      max-width: 90%;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      color: #ddd;
+      text-shadow: 0 0 5px rgba(0,0,0,0.6);
+      margin-bottom: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.4;
+    }
+
+    .social-icons {
+      margin-top: 20px;
+    }
+
+    .social-icons a {
+      margin: 0 12px;
+      color: white;
+      font-size: 1.8rem;
+      transition: color 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: var(--accent);
+    }
+
+    /* === THOUGHTS GRID === */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h2 {
+      font-size: 1.3rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card-body p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    .tags {
+      margin-top: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      transition: 0.3s;
+      cursor: default;
+    }
+
+    .tag:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* === FOOTER === */
+    footer {
+      margin-top: 60px;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+    .description {
+  max-width: 900px;
+  margin: 40px auto 60px;
+  padding: 0 20px;
+  color: var(--primary);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+.description .container-desc {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.description p strong {
+  color: var(--accent);
+}
+
+.description p em {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.latest-posts {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 0 20px;
+  color: var(--primary);
+}
+
+.latest-posts h2 {
+  color: var(--accent);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.latest-posts ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.latest-posts li {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+}
+
+.latest-posts a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.latest-posts a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.featured-gallery {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.featured-gallery h2 {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Photography blog hero section">
+    <img src="https://www.focuzstudios.in/wp-content/uploads/2017/11/hyderabad-wedding-photographers-14-1.jpg" alt="Abstract photography representing creativity and emotions" class="hero-img" />
+    <div class="hero-content">
+      <h1>My Thoughts on Photography</h1>
+      <p>Explore inspiring visual storytelling, creative reflections, and emotional imagery captured one frame at a time.</p>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/yourwhatsapplink" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- THOUGHTS GRID -->
+  <section class="grid" aria-label="Photography thoughts and reflections">
+    <article class="card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkYyF9PkIWhcarlS1B9VTii1f2JwTgNKvmkw&s" alt="Urban street stillness captured at dawn" />
+      <div class="card-body">
+        <h2>Stillness in Chaos</h2>
+        <p>Capturing peace in motion — a moment that breathes silence in the urban storm. Ideal for lovers of street photography and calm imagery.</p>
+        <div class="tags">
+          <span class="tag">Stillness</span>
+          <span class="tag">Urban</span>
+          <span class="tag">Emotion</span>
+          <span class="tag">Street Photography</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images-pw.pixieset.com/page/9315335/ad016ee8d5958972a6089eccf167c560-45abfb1d.jpg" alt="Vibrant colors creating emotional moods in photography" />
+      <div class="card-body">
+        <h2>Colors of Mood</h2>
+        <p>Each hue speaks — of joy, sorrow, or nostalgia. Colors are silent storytellers in portrait and landscape photography.</p>
+        <div class="tags">
+          <span class="tag">Color</span>
+          <span class="tag">Mood</span>
+          <span class="tag">Expression</span>
+          <span class="tag">Portrait</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://www.yabeshphotography.com/wp-content/uploads/2023/05/Candid-vs.-Traditional-Wedding-Photography-Find-Your-Perfect-Style-Yabesh-Photography-720x720.jpg" alt="Powerful framing technique highlighting subject" />
+      <div class="card-body">
+        <h2>The Power of Framing</h2>
+        <p>What’s inside the frame matters — but how you frame it tells the real story. Perfect for creative photographers and visual artists.</p>
+        <div class="tags">
+          <span class="tag">Framing</span>
+          <span class="tag">Angle</span>
+          <span class="tag">Story</span>
+          <span class="tag">Composition</span>
+        </div>
+      </div>
+    </article>
+
+  </section>
+  <!-- DESCRIPTION SECTION -->
+<section class="description" aria-label="About this photography blog">
+  <div class="container-desc">
+    <p>
+      Welcome to a creative space dedicated to <strong>photography blog</strong>, <strong>visual storytelling</strong>, <strong>photojournalism</strong>, and <strong>portrait photography</strong>. Dive into reflections on <em>urban photography</em>, <em>nature photography</em>, and emotional imagery that captures life's fleeting moments. Whether you're seeking inspiration or practical photography tips, this blog offers a blend of artistic insights and technical knowledge to elevate your craft.
+    </p>
+  </div>
+</section>
+
+<section class="latest-posts" aria-label="Latest photography blog posts">
+  <h2>Latest Posts</h2>
+  <ul>
+    <li><a href="post1.html">Understanding Light in Photography</a></li>
+    <li><a href="post2.html">5 Tips for Capturing Urban Life</a></li>
+    <li><a href="post3.html">The Art of Black & White Photography</a></li>
+  </ul>
+</section>
+
+<section class="featured-gallery" aria-label="Featured photography gallery">
+  <h2>Featured Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://www.ptaufiqphotography.com/wp-content/uploads/2024/06/ptaufiq-indian-wedding-rajkot-India-ceremony-couple-portraits.jpg" alt="Description of image 1" />
+    <img src="https://www.dhilipstudio.com/images/1685435795_Dhilip-studio-wedding-photography-in-chennai-648-copy.webp" alt="Description of image 2" />
+    <img src="https://kamatharjun.b-cdn.net/wp-content/uploads/2023/03/South-Indian-wedding-photography-PA-123.jpg" alt="Description of image 3" />
+    <img src="https://res.cloudinary.com/jerrick/image/upload/d_642250b563292b35f27461a7.png,f_jpg,fl_progressive,q_auto,w_1024/666085d06e8263001c4c0fed.png" alt="Description of image 4" />
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Your Photography Blog. Crafted with ❤️ and a camera.
+  </footer>
+
+</body>
+</html>

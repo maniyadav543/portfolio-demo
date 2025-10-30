@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Photographer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+     <!-- Fixed Header -->
+  <header class="fixed-header">
+    <div class="container">
+      <div class="logo"><a href="index.html">📸 Rishidhar</a> </div>
+      
+    </div>
+  </header>
+
+  <div class="container-1">
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <img src="https://px-web-images6.pixpa.com/xCpAipCkpmtuA2hJX7FBAAEDfsfqcHwxhJZ6znRKLvQ/rs:fit:1200:0/q:80/aHR0cHM6Ly9waXhwYWNvbS1pbWcucGl4cGEuY29tL2NvbS9hcnRpY2xlcy8xNTE1MTM1NjcyLXNodXR0ZXJzdG9ja18yODQ1ODE2NDkuanBn" alt="Photographer Profile">
+      <div class="info">
+        <h1>John Doe - Photographer</h1>
+        <p>Capturing timeless moments with a creative eye. 8+ years of expertise in weddings, events, and product photography.</p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section">
+      <h2>Experience</h2>
+      <ul class="card-list">
+        <li>Lead Photographer at XYZ Studios (2018 - Present)</li>
+        <li>Freelance Event Photographer (2015 - 2018)</li>
+        <li>Photography Workshop Host across India</li>
+      </ul>
+    </div>
+
+    <!-- What I Do -->
+    <div class="section">
+      <h2>What I Do</h2>
+      <p>I specialize in candid wedding photography, creative product shoots, and fashion portfolios tailored for each unique client.</p>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+      <h2>Projects</h2>
+      <ul class="card-list">
+        <li>Wedding Album – Sharma Family (2023)</li>
+        <li>Fashion Campaign – Lakme Academy (2022)</li>
+        <li>E-commerce Product Shoot – Trendy Frames (2021)</li>
+      </ul>
+    </div>
+
+    <!-- Sample Works -->
+    <div class="section">
+      <h2>Sample Works</h2>
+      <div class="phothographer-gallery">
+        <img src="https://i.pinimg.com/originals/02/4d/52/024d52663ce48b4040e86ee554b46311.jpg" alt="Sample 1">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1enJxSeF6j365vc6cvzWgN4Ivz0E4C52O6Q&s" alt="Sample 2">
+        <img src="https://www.sengalleries.com/images/photos_image/11680945742.jpg" alt="Sample 3">
+        <img src="https://www.redveds.com/wp-content/uploads/2023/10/NR-REDVEDS-39-scaled-1-2-1-1.jpeg" alt="Sample 4">
+      </div>
+      <div class="view-more-p">
+        <a href="phothographer-gallery.html">View More</a>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-box">
+      <h2 >Contact Me</h2>
+      <p style="color: black;">Email: johndoe@example.com</p>
+      <p style="color: black;">Phone: +91 98765 43210</p>
+      <p style="color: black;">Instagram: @johndoe.photography</p>
+    </div>
+
+  </div>
+
+  <!-- Fullscreen Image Viewer -->
+  <div class="fullscreen-overlay" id="imageViewer">
+    <img id="fullImage" src="" alt="Full Preview">
+  </div>
+
+    <!-- Footer / Contact -->
+<footer id="contact">
+  <p>© 2025 Your Name | Connect on 
+    <a href="https://instagram.com/yourprofile" target="_blank">Instagram</a>
+  </p>
+</footer>
+
+
+  <script>
+    const viewer = document.getElementById("imageViewer");
+    const fullImage = document.getElementById("fullImage");
+
+    document.querySelectorAll(".phothographer-gallery img").forEach(img => {
+      img.addEventListener("click", () => {
+        fullImage.src = img.src;
+        viewer.style.display = "flex";
+      });
+    });
+
+    viewer.addEventListener("click", () => {
+      viewer.style.display = "none";
+      fullImage.src = "";
+    });
+  </script>
+
+</body>
+</html>
